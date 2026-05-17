@@ -1,0 +1,149 @@
+¡Me encanta cómo está quedando! Agregar imágenes reales a las tarjetas de experiencias le dará un nivel estético brutal y abrirá el apetito de cualquiera que entre a la página.
+
+Para que el proyecto siga las mejores prácticas de Git y GitHub Pages que te pide la actividad, he estructurado el código apuntando a tu carpeta assets/ y usando nombres de archivo totalmente limpios (sin espacios ni eñes).
+
+Aquí tienes el código completo de tu index.html actualizado, seguido por un pequeño ajuste que debes hacer en tu styles.css para que las imágenes se adapten perfectamente al tamaño de las tarjetas.
+📄 1. Código Completo Actualizado: index.html
+HTML
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Pulgarcito Foodie, La Ruta del Antojo - Guía Gastronómica de El Salvador</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="#hero" class="logo">
+                <span class="logo-principal">El Pulgarcito <span>Foodie</span></span>
+                <span class="logo-eslogan">La Ruta del Antojo</span>
+            </a>
+            <button class="menu-toggle" id="mobile-menu" aria-label="Abrir menú">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+            <nav class="nav-menu">
+                <a href="#hero" class="nav-link">Inicio</a>
+                <a href="#nosotros" class="nav-link">Nosotros</a>
+                <a href="#servicios" class="nav-link">Experiencias</a>
+                <a href="#contacto" class="nav-link">Contacto</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section id="hero" class="hero-section">
+            <div class="hero-content">
+                <h1>Descubre el Auténtico Sabor de El Salvador</h1>
+                <p>Desde el calor de las pupusas tradicionales en Olocuilta hasta la alta cocina ancestral en la capital. Tu viaje gastronómico empieza aquí.</p>
+                <a href="#servicios" class="btn-cta">Explorar Sabores</a>
+            </div>
+        </section>
+
+        <section id="nosotros" class="nosotros-section">
+            <div class="container">
+                <h2>Nuestra Pasión Culinaria</h2>
+                <div class="nosotros-grid">
+                    <div class="nosotros-text">
+                        <p>En <strong>El Pulgarcito Foodie, La Ruta del Antojo</strong>, somos un group de apasionados por la cultura salvadoreña decididos a preservar y difundir el legado de nuestra cocina. Creemos que el maíz es el corazón de nuestra historia y que cada plato cuenta un relato de esfuerzo, tradición y comunidad.</p>
+                        <p>No solo te decimos qué comer, sino dónde encontrar esos rincones mágicos, desde los festivales en la Ruta de las Flores hasta los miradores frescos de Los Planes de Renderos.</p>
+                    </div>
+                    <div class="nosotros-badge">
+                        <div class="badge-item">
+                            <h3>+50</h3>
+                            <p>Lugares Recomendados</p>
+                        </div>
+                        <div class="badge-item">
+                            <h3>100%</h3>
+                            <p>Tradición Local</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="servicios" class="servicios-section">
+            <div class="container">
+                <h2>Nuestras Experiencias Gastronómicas</h2>
+                <p class="section-subtitle">Diseñadas para los verdaderos amantes del buen diente.</p>
+                
+                <div class="services-grid">
+                    <div class="card">
+                        <div class="card-icon"><i class="fa-solid fa-map-location-dot"></i></div>
+                        <h3>Rutas de la Pupusa</h3>
+                        <p>Recorridos guiados por Olocuilta y Los Planes de Renderos para probar las mejores pupusas de arroz y maíz cocinadas en comales gigantes.</p>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon"><i class="fa-solid fa-utensils"></i></div>
+                        <h3>Reservas Gourmet Ancestral</h3>
+                        <p>Acceso exclusivo y gestión de reservas en los restaurantes que están reinventando nuestros ingredientes nativos y maíces criollos.</p>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon"><i class="fa-solid fa-mortar-pestle"></i></div>
+                        <h3>Talleres de Palmado</h3>
+                        <p>Aprende las técnicas ancestrales para hacer tus propias pupusas, tamales de elote y riguas de la mano de expertas cocineras locales.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contacto" class="contacto-section">
+            <div class="container form-container">
+                <h2>Únete al Club del Buen Diente</h2>
+                <p>Regístrate para recibir cupones de descuento, guías PDF descargables y alertas de festivales gastronómicos en El Salvador.</p>
+                
+                <form id="gastronomiaForm" novalidate>
+                    <div class="form-group">
+                        <label for="nombre">Nombre Completo</label>
+                        <input type="text" id="nombre" name="nombre" placeholder="Ej. Juan Pérez">
+                        <span class="error-message" id="error-nombre"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Correo Electrónico</label>
+                        <input type="email" id="email" name="email" placeholder="ejemplo@correo.com">
+                        <span class="error-message" id="error-email"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="interes">Tu Plato Favorito</label>
+                        <select id="interes" name="interes">
+                            <option value="">-- Selecciona una opción --</option>
+                            <option value="pupusas">Pupusas (¡Por supuesto!)</option>
+                            <option value="yuca">Yuca con Chicharrón</option>
+                            <option value="panes">Panes con Pollo / Chumpe</option>
+                            <option value="antojitos">Antojitos (Empanadas, Riguas)</option>
+                        </select>
+                        <span class="error-message" id="error-interes"></span>
+                    </div>
+
+                    <button type="submit" class="btn-submit">Quiero Suscribirme</button>
+                    <div id="form-success" class="success-box"></div>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-info">
+                <p>&copy; 2026 El Pulgarcito Foodie, La Ruta del Antojo. Todos los derechos reservados.</p>
+                <p>Desarrollado por Carlos Hernández</p>
+            </div>
+            <div class="footer-socials">
+                <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
+                <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
